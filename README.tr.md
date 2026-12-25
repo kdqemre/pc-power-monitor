@@ -73,6 +73,17 @@ Geliştirme paketleri eksikse `scripts/build.sh` gerekli `apt install` komutunu 
 
 ### Debian/Ubuntu paketi (önerilen)
 
+Önceden derlenmiş paketi [GitHub Releases](https://github.com/kdqemre/pc-power-monitor/releases/tag/v2.0.0-4) sayfasından indirin:
+
+```bash
+curl -LO https://github.com/kdqemre/pc-power-monitor/releases/download/v2.0.0-4/pc-power-monitor_2.0.0-4_amd64.deb
+sudo apt install ./pc-power-monitor_2.0.0-4_amd64.deb
+systemctl --user daemon-reload
+pc-power start
+```
+
+Veya paketi kaynaktan üretin:
+
 ```bash
 ./scripts/build-deb.sh
 sudo apt install ./dist/pc-power-monitor_2.0.0-4_amd64.deb

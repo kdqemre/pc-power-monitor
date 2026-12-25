@@ -73,6 +73,17 @@ If development packages are missing, `scripts/build.sh` prints the required `apt
 
 ### Debian/Ubuntu package (recommended)
 
+Download the prebuilt package from [GitHub Releases](https://github.com/kdqemre/pc-power-monitor/releases/tag/v2.0.0-4):
+
+```bash
+curl -LO https://github.com/kdqemre/pc-power-monitor/releases/download/v2.0.0-4/pc-power-monitor_2.0.0-4_amd64.deb
+sudo apt install ./pc-power-monitor_2.0.0-4_amd64.deb
+systemctl --user daemon-reload
+pc-power start
+```
+
+Or build the package from source:
+
 ```bash
 ./scripts/build-deb.sh
 sudo apt install ./dist/pc-power-monitor_2.0.0-4_amd64.deb
