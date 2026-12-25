@@ -8,6 +8,12 @@ PC Güç İzleme, bilgisayarınızın güç tüketimini ölçen ve anlık/geçmi
 >
 > Ubuntu 24.04, GNOME 46 (X11), Intel Core i9-12900KS ve NVIDIA GeForce RTX 4090 üzerinde geliştirilip test edilmiştir. Diğer dağıtımlar ve masaüstü ortamları küçük uyarlamalar gerektirebilir.
 
+## Ekran Görüntüsü
+
+![PC Güç İzleme paneli](docs/screenshots/dashboard.png)
+
+*Panel: anlık güç, bileşen dağılımı, günlük/haftalık/aylık toplamlar, 24 saat ve 14 günlük grafikler.*
+
 ## Özellikler
 
 - Üst çubukta anlık toplam güç ve bileşen dağılımı (`⚡ 180 W`)
@@ -69,7 +75,7 @@ Geliştirme paketleri eksikse `scripts/build.sh` gerekli `apt install` komutunu 
 
 ```bash
 ./scripts/build-deb.sh
-sudo apt install ./dist/pc-power-monitor_2.0.0-3_amd64.deb
+sudo apt install ./dist/pc-power-monitor_2.0.0-4_amd64.deb
 systemctl --user daemon-reload
 pc-power start
 ```

@@ -15,7 +15,7 @@ if [ -z "$VERSION" ]; then
     echo "HATA: CMakeLists.txt içinde proje sürümü bulunamadı." >&2
     exit 1
 fi
- DEB_REVISION="${DEB_REVISION:-3}"
+DEB_REVISION="${DEB_REVISION:-4}"
 DEB_VERSION="${VERSION}-${DEB_REVISION}"
 ARCH="${DEB_ARCH:-$(dpkg --print-architecture)}"
 OUT="$DIST_DIR/pc-power-monitor_${DEB_VERSION}_${ARCH}.deb"
@@ -40,7 +40,8 @@ for file in \
      "$PROJECT_DIR/desktop/pc-power-monitor.desktop.in" \
      "$PROJECT_DIR/README.md" \
      "$PROJECT_DIR/README.tr.md" \
-     "$PROJECT_DIR/LICENSE"; do
+     "$PROJECT_DIR/LICENSE" \
+     "$PROJECT_DIR/docs/screenshots/dashboard.png"; do
     if [ ! -f "$file" ]; then
         echo "HATA: paket kaynağı eksik: $file" >&2
         exit 1
@@ -80,9 +81,11 @@ sed "s|@BIN@|/usr/bin/pc-power|g" \
     > "$STAGE/usr/share/applications/pc-power-monitor.desktop"
 chmod 0644 "$STAGE/usr/share/applications/pc-power-monitor.desktop"
 
- install -m 0644 "$PROJECT_DIR/README.md" "$PROJECT_DIR/README.tr.md" \
-     "$PROJECT_DIR/LICENSE" \
-     "$STAGE/usr/share/doc/pc-power-monitor/"
+install -m 0644 "$PROJECT_DIR/README.md" "$PROJECT_DIR/README.tr.md" \
+    "$PROJECT_DIR/LICENSE" \
+    "$STAGE/usr/share/doc/pc-power-monitor/"
+install -D -m 0644 "$PROJECT_DIR/docs/screenshots/dashboard.png" \
+    "$STAGE/usr/share/doc/pc-power-monitor/docs/screenshots/dashboard.png"
 
 # Otomatik başlatma: root RAPL servisi açılışta, kullanıcı servisi grafik oturumda.
 ln -s /usr/lib/systemd/system/pc-power-rapl.service \

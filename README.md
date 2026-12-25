@@ -8,6 +8,12 @@ PC Power Monitor is a native **C++20** Linux desktop app that measures your PC's
 >
 > Developed and tested on Ubuntu 24.04 with GNOME 46 (X11), an Intel Core i9-12900KS and an NVIDIA GeForce RTX 4090. Other distributions and desktop environments may need small adjustments.
 
+## Screenshot
+
+![PC Power Monitor dashboard](docs/screenshots/dashboard.png)
+
+*Dashboard: live power, component breakdown, daily/weekly/monthly totals, and 24-hour / 14-day charts.*
+
 ## Features
 
 - Live total power draw and component breakdown in the top bar (`⚡ 180 W`)
@@ -69,7 +75,7 @@ If development packages are missing, `scripts/build.sh` prints the required `apt
 
 ```bash
 ./scripts/build-deb.sh
-sudo apt install ./dist/pc-power-monitor_2.0.0-3_amd64.deb
+sudo apt install ./dist/pc-power-monitor_2.0.0-4_amd64.deb
 systemctl --user daemon-reload
 pc-power start
 ```
