@@ -1,0 +1,20 @@
+[Unit]
+Description=PC Güç İzleme Intel RAPL okuyucusu (CPU paket gücü)
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/lib/pc-power-monitor/pc-power-rapl-helper
+Restart=always
+RestartSec=2
+Nice=5
+RuntimeDirectory=pc-power-monitor
+RuntimeDirectoryMode=0755
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/run/pc-power-monitor
+
+[Install]
+WantedBy=multi-user.target

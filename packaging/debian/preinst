@@ -1,0 +1,40 @@
+#!/bin/sh
+set -e
+
+# Önceki elle kurulumdan kalan root RAPL yardımcısını paket yollarına devret.
+# Yalnızca bilinen /usr/local kurulumunu kaldırır; özel bir unit'e dokunmaz.
+OLD_UNIT=/etc/systemd/system/pc-power-rapl.service
+OLD_LIB=/usr/local/lib/pc-power-monitor
+OLD_HELPER="$OLD_LIB/pc-power-rapl-helper"
+OLD_PY="$OLD_LIB/rapl_helper.py"
+OLD_WANTS=/etc/systemd/system/multi-user.target.wants/pc-power-rapl.service
+
+migrate_old=0
+if [ -f "$OLD_UNIT" ] && grep -q '/usr/local/lib/pc-power-monitor/' "$OLD_UNIT" 2>/dev/null; then
+    migrate_old=1
+fi
+if [ -f "$OLD_HELPER" ] || [ -f "$OLD_PY" ]; then
+    migrate_old=1
+fi
+
+if [ "$migrate_old" = 1 ] && [ -d /run/systemd/system ] && command -v systemctl >/dev/null 2>&1; then
+    systemctl stop pc-power-rapl.service >/dev/null 2>&1 || true
+fi
+
+if [ -f "$OLD_UNIT" ] && grep -q '/usr/local/lib/pc-power-monitor/' "$OLD_UNIT" 2>/dev/null; then
+    rm -f "$OLD_UNIT"
+fi
+
+if [ -L "$OLD_WANTS" ]; then
+    link_target="$(readlink "$OLD_WANTS" 2>/dev/null || true)"
+    case "$link_target" in
+        /etc/systemd/system/pc-power-rapl.service|../pc-power-rapl.service)
+            rm -f "$OLD_WANTS"
+            ;;
+    esac
+fi
+
+rm -f "$OLD_HELPER" "$OLD_PY"
+rmdir "$OLD_LIB" 2>/dev/null || true
+
+exit 0

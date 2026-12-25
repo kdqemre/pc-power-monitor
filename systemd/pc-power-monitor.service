@@ -1,0 +1,19 @@
+[Unit]
+Description=PC Güç İzleme arka plan toplayıcısı ve üst çubuk simgesi
+Documentation=file:%h/.local/share/pc-power-monitor/README.md
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/pc-power daemon
+Restart=on-failure
+RestartSec=3
+# Panel (dashboard) ayrı oturumda açılan bir alt süreçtir; servis yeniden
+# başlarken açık panel penceresini öldürmemek için yalnızca ana süreç durdurulur.
+KillMode=process
+Environment=PYTHONUNBUFFERED=1
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=graphical-session.target

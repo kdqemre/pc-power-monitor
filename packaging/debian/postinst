@@ -1,0 +1,38 @@
+#!/bin/sh
+set -e
+
+ case "$1" in
+     configure)
+         # Düzenli kullanıcı hesaplarındaki eski elle kurulumu paket birimine devret.
+         migrate=/usr/lib/pc-power-monitor/migrate-user-install.sh
+         if [ -x "$migrate" ] && command -v getent >/dev/null 2>&1; then
+             getent passwd | while IFS=: read -r user_name _pass uid _gid _gecos home _shell; do
+                 case "$uid" in
+                     ''|*[!0-9]*) continue ;;
+                 esac
+                 if [ "$uid" -ge 1000 ] && [ "$uid" -lt 65534 ] && [ -n "$home" ] && [ -d "$home" ]; then
+                     "$migrate" "$user_name" "$home" "$uid" || true
+                 fi
+             done
+         fi
+
+         if [ -d /run/systemd/system ] && command -v systemctl >/dev/null 2>&1; then
+            systemctl daemon-reload >/dev/null 2>&1 || true
+            if ! systemctl restart pc-power-rapl.service >/dev/null 2>&1; then
+                echo "pc-power-monitor: pc-power-rapl.service şu anda başlatılamadı." >&2
+                echo "  Günlük: journalctl -u pc-power-rapl.service -n 30 --no-pager" >&2
+            fi
+        fi
+
+        if command -v update-desktop-database >/dev/null 2>&1; then
+            update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
+        fi
+
+         echo "pc-power-monitor kuruldu." >&2
+         echo "  Eski kullanıcı kurulumu varsa otomatik temizlendi (veri korunur)." >&2
+         echo "  Tray/panel servisi bu oturumda başladıysa simge hazırdır; aksi hâlde sonraki grafik oturumunda otomatik başlar." >&2
+         echo "  Hemen başlatmak için: /usr/bin/pc-power start" >&2
+        ;;
+esac
+
+exit 0

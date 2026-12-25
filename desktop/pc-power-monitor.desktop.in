@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=PC Güç İzleme
+Comment=Anlık güç tüketimi ve günlük/haftalık/aylık enerji istatistikleri
+Exec=@BIN@ dashboard
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Monitor;
+Keywords=power;energy;watt;güç;enerji;izleme;
+StartupNotify=true

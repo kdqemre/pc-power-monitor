@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=PC Güç İzleme
+Comment=Arka plan güç toplayıcısını başlatır
+Exec=/usr/bin/pc-power start
+Icon=utilities-system-monitor
+Terminal=false
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=2
